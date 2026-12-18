@@ -196,3 +196,7 @@ controller. Defaults from the deploy script:
 
 Override per-node by passing `--ignition-memory` / `--ignition-cpus`
 flags to the deploy script (or editing the per-node wrapper).
+
+## License
+
+Our packaging and documentation are under the EmberNet Source License Agreement 1.0, see [LICENSE](LICENSE). Vendor software stays under its owner's terms, see [NOTICE](NOTICE).
