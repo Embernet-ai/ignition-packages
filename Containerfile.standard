@@ -26,7 +26,7 @@
 ARG IGNITION_VERSION=8.3.8
 
 # --- Stage 1: get the install tree out of whatever IA ships for this arch ---
-FROM debian:bookworm-slim AS unpacker
+FROM debian:trixie-slim AS unpacker
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -75,7 +75,7 @@ RUN set -eux; \
     test -d /usr/local/bin/ignition/user-lib/modules
 
 # --- Stage 2: runtime ---------------------------------------------------------
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ARG IGNITION_VERSION
 ARG TARGETARCH

@@ -4,7 +4,7 @@
 #
 # Wraps Inductive Automation's portable ZIP install tree (the same files
 # you'd extract by running their official Linux ZIP installer) into a
-# debian:bookworm-slim base. The ZIP bundles its own JRE in jre-tmp/, so
+# debian:trixie-slim base. The ZIP bundles its own JRE in jre-tmp/, so
 # we don't need to install Java in the base — just glibc + libfontconfig
 # (Ignition's UI render layer).
 #
@@ -21,7 +21,7 @@
 ARG IGNITION_VERSION=8.3.8
 
 # ─── Stage 1: download + unpack the ZIP ──────────────────────────────────────
-FROM debian:bookworm-slim AS unpacker
+FROM debian:trixie-slim AS unpacker
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -59,7 +59,7 @@ RUN set -eux; \
     test -x /opt/ignition/ignition-util.sh || { echo "FATAL: ignition-util.sh missing or not executable after chmod" >&2; ls -la /opt/ignition/ignition-util.sh 2>&1; exit 1; }
 
 # ─── Stage 2: runtime image ──────────────────────────────────────────────────
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ARG IGNITION_VERSION
 ARG TARGETARCH
