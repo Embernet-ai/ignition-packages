@@ -162,7 +162,7 @@ The deploy script handles this seeding automatically.
   `workflow_dispatch` accept an `ignition_version` input for
   republishing older versions.
 - **Build**: multi-stage. Stage 1 downloads the ZIP and unpacks to
-  `/opt/ignition`. Stage 2 (debian:bookworm-slim runtime base) does
+  `/opt/ignition`. Stage 2 (debian:trixie-slim runtime base) does
   `COPY --from=unpacker /opt/ignition /usr/local/bin/ignition`. The
   multi-stage drops the ZIP and unpack tools from the final image.
 - **Push**: on push events to main/develop, manifest pushed to

@@ -65,7 +65,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The .run is about 2 GB and the installed tree about 3 GB more.
       - name: Reclaim runner disk

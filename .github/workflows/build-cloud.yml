@@ -40,7 +40,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Cloud .run is ~1.95 GB; extracted tree adds ~3 GB. Reclaim runner
       # disk before we start so the build doesn't run out partway through.

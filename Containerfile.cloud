@@ -3,7 +3,7 @@
 # Embernet Ignition Cloud (Standard edition) ${IGNITION_VERSION} — containerized.
 #
 # Wraps Inductive Automation's Linux x86-64 BitRock InstallBuilder
-# installer (.run) into a debian:bookworm-slim base. Installer is
+# installer (.run) into a debian:trixie-slim base. Installer is
 # self-extracting and supports unattended mode; we use --mode
 # unattended + --prefix to land the install at a known path, then
 # copy the resulting tree into a slim runtime stage.
@@ -22,7 +22,7 @@
 ARG IGNITION_VERSION=8.3.8
 
 # ─── Stage 1: download + unattended-install the .run ─────────────────────────
-FROM --platform=linux/amd64 debian:bookworm-slim AS installer
+FROM --platform=linux/amd64 debian:trixie-slim AS installer
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -95,7 +95,7 @@ RUN curl -fSL --retry 3 --retry-delay 5 \
 # installer ships that the Cloud installer does not, and the Vision client
 # launchers that go with Vision. Nothing here is built by hand: both installers
 # are IA's, hosted in the v${IGNITION_VERSION} release of this repo.
-FROM --platform=linux/amd64 debian:bookworm-slim AS standard-modules
+FROM --platform=linux/amd64 debian:trixie-slim AS standard-modules
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -129,7 +129,7 @@ RUN curl -fSL --retry 3 --retry-delay 5 \
 # is in IA's 8.3.8 Edge package and not in its Standard installer, and the stock
 # image this gateway used to run had it (its modules.json named it). Taken from
 # IA's own Edge ZIP in the same release, the one file, nothing rebuilt.
-FROM --platform=linux/amd64 debian:bookworm-slim AS edge-modules
+FROM --platform=linux/amd64 debian:trixie-slim AS edge-modules
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl unzip ca-certificates \
@@ -146,7 +146,7 @@ RUN curl -fSL --retry 3 --retry-delay 5 -o edge.zip \
  && test -s "/edge-modules/Siemens Enhanced Driver-module.modl"
 
 # ─── Stage 2: runtime image ──────────────────────────────────────────────────
-FROM --platform=linux/amd64 debian:bookworm-slim
+FROM --platform=linux/amd64 debian:trixie-slim
 
 ARG IGNITION_VERSION
 
